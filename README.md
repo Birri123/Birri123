@@ -51,10 +51,66 @@ Pruebas con: ![PyTorch](https://img.shields.io/badge/PyTorch-A83725?style=for-th
 
 </details>
 
-## 📊 Historial público de GitHub
+## 📊 Actividad en GitHub
 
-**212 contribuciones públicas en 58 días con actividad.** Mi año más activo fue 2022, con 118 contribuciones. El 10 de octubre de 2022 registré 34 en un día.
+### Actividad reciente · Birri123
 
-![Calendario de contribuciones de 2022 a 2026: 118 en 2022, 70 en 2023, 22 en 2024, 2 en 2025 y 0 en 2026 hasta el 20 de diciembre.](./Historial-GitHub-Luca.png)
+<!-- actividad-publica:inicio -->
+*El calendario de las últimas ocho semanas se completa con la primera sincronización.*
+<!-- actividad-publica:fin -->
 
-*Datos del [perfil original, LucaTerranovaB](https://github.com/LucaTerranovaB), consultados el 20 de diciembre de 2026.*
+El calendario se genera en Markdown con eventos públicos de GitHub: envíos de código, issues, pull requests, revisiones y releases. No mide horas, resultados de pruebas ni actividad privada. [Actividad reciente](https://github.com/Birri123?tab=overview).
+
+### Historial de mi cuenta anterior · LucaTerranovaB
+
+**212 contribuciones públicas en 58 días.** Las fechas son las del [perfil original](https://github.com/LucaTerranovaB).
+
+| Año | Ene–Mar | Abr–Jun | Jul–Sep | Oct–Dic | Total |
+| :-- | --: | --: | --: | --: | --: |
+| 2022 | 0 | 10 | 8 | 100 | **118** |
+| 2023 | 22 | 31 | 6 | 11 | **70** |
+| 2024 | 8 | 14 | 0 | 0 | **22** |
+| 2025 | 0 | 0 | 0 | 2 | **2** |
+| 2026¹ | 0 | 0 | 0 | 0 | **0** |
+
+¹ Hasta el 20 de diciembre de 2026.
+
+<details>
+<summary>Ver días con contribuciones</summary>
+
+Día del mes y cantidad de contribuciones entre paréntesis.
+
+**2022**
+
+- **Abr:** 11 (1) · 13 (1) · 24 (1)
+- **Jun:** 27 (7)
+- **Jul:** 02 (2) · 04 (2)
+- **Ago:** 31 (3)
+- **Sep:** 07 (1)
+- **Oct:** 01 (1) · 02 (2) · 08 (11) · 10 (34) · 11 (5) · 12 (20) · 13 (1) · 14 (3) · 17 (5) · 18 (3) · 19 (5) · 20 (1) · 21 (3)
+- **Nov:** 15 (3) · 20 (3)
+
+**2023**
+
+- **Mar:** 06 (2) · 07 (1) · 21 (1) · 25 (9) · 27 (3) · 28 (6)
+- **Abr:** 04 (4) · 20 (2) · 22 (1)
+- **May:** 01 (1) · 02 (3) · 09 (3) · 10 (1) · 19 (2)
+- **Jun:** 05 (12) · 12 (2)
+- **Sep:** 02 (1) · 07 (4) · 08 (1)
+- **Oct:** 08 (1) · 10 (3)
+- **Nov:** 07 (1) · 19 (5)
+- **Dic:** 04 (1)
+
+**2024**
+
+- **Feb:** 10 (2)
+- **Mar:** 12 (4) · 19 (2)
+- **Abr:** 10 (3) · 22 (1) · 23 (1)
+- **May:** 08 (4) · 16 (2)
+- **Jun:** 13 (2) · 17 (1)
+
+**2025**
+
+- **Nov:** 22 (2)
+
+</details>
