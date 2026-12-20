@@ -50,3 +50,11 @@ Pruebas con: ![PyTorch](https://img.shields.io/badge/PyTorch-A83725?style=for-th
 ![Windows](https://img.shields.io/badge/Windows-2372BC?style=for-the-badge) ![Ubuntu](https://img.shields.io/badge/Ubuntu-C6471A?style=for-the-badge&logo=ubuntu&logoColor=white) ![Kali Linux](https://img.shields.io/badge/Kali%20Linux-2A5D8B?style=for-the-badge&logo=kalilinux&logoColor=white)
 
 </details>
+
+## 📊 Historial público de GitHub
+
+**212 contribuciones públicas en 58 días con actividad.** Mi año más activo fue 2022, con 118 contribuciones. El 10 de octubre de 2022 registré 34 en un día.
+
+![Calendario de contribuciones de 2022 a 2026: 118 en 2022, 70 en 2023, 22 en 2024, 2 en 2025 y 0 en 2026 hasta el 20 de diciembre.](./Historial-GitHub-Luca.png)
+
+*Datos del [perfil original, LucaTerranovaB](https://github.com/LucaTerranovaB), consultados el 20 de diciembre de 2026.*
