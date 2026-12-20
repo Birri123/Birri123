@@ -55,6 +55,4 @@ Pruebas con: ![PyTorch](https://img.shields.io/badge/PyTorch-A83725?style=for-th
 
 <!-- actividad-publica:inicio -->
 ![Calendario de actividad pública en GitHub. Casillas verdes por día e intensidad.](./actividad-github.svg)
-
-El primer cuadro se actualiza automáticamente con eventos públicos. Los demás conservan las fechas del [perfil anterior](https://github.com/LucaTerranovaB).
 <!-- actividad-publica:fin -->
