@@ -56,7 +56,20 @@ Pruebas con: ![PyTorch](https://img.shields.io/badge/PyTorch-A83725?style=for-th
 ### Actividad reciente · Birri123
 
 <!-- actividad-publica:inicio -->
-*El calendario de las últimas ocho semanas se completa con la primera sincronización.*
+**Eventos públicos detectados: 0 · Días con actividad: 0** en las últimas ocho semanas.
+
+| Semana desde | Lun | Mar | Mié | Jue | Vie | Sáb | Dom |
+| :-- | --: | --: | --: | --: | --: | --: | --: |
+| 26/10/2026 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| 02/11/2026 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| 09/11/2026 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| 16/11/2026 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| 23/11/2026 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| 30/11/2026 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| 07/12/2026 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| 14/12/2026 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+
+🟩 Actividad pública registrada · ⬜ Sin eventos detectados · `·` Día futuro.
 <!-- actividad-publica:fin -->
 
 El calendario se genera en Markdown con eventos públicos de GitHub: envíos de código, issues, pull requests, revisiones y releases. No mide horas, resultados de pruebas ni actividad privada. [Actividad reciente](https://github.com/Birri123?tab=overview).
