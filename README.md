@@ -36,7 +36,9 @@ Me gusta programar para resolver cosas concretas. También me interesan la IA ap
 <details open>
 <summary><strong>🤖 IA y automatización</strong></summary>
 
-![OpenAI API](https://img.shields.io/badge/OpenAI%20API-326863?style=for-the-badge) ![Automatización con Python](https://img.shields.io/badge/Automatizaci%C3%B3n%20con%20Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![OpenAI Codex](https://img.shields.io/badge/OpenAI%20Codex-334E68?style=for-the-badge) ![ChatGPT y GPT](https://img.shields.io/badge/ChatGPT%20y%20GPT-326863?style=for-the-badge) ![Proyectos en ChatGPT](https://img.shields.io/badge/Proyectos%20en%20ChatGPT-276D5D?style=for-the-badge) ![Claude](https://img.shields.io/badge/Claude-A95038?style=for-the-badge) ![DeepSeek](https://img.shields.io/badge/DeepSeek-4358B5?style=for-the-badge) ![OpenAI API](https://img.shields.io/badge/OpenAI%20API-326863?style=for-the-badge) ![Automatización con Python](https://img.shields.io/badge/Automatizaci%C3%B3n%20con%20Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+
+Uso estas herramientas para prototipar y probar ideas, automatizar tareas y crear programas de control, seguimiento y monitoreo.
 
 Pruebas con: ![PyTorch](https://img.shields.io/badge/PyTorch-A83725?style=for-the-badge&logo=pytorch&logoColor=white) ![TensorFlow](https://img.shields.io/badge/TensorFlow-AD4B00?style=for-the-badge&logo=tensorflow&logoColor=white) ![Keras](https://img.shields.io/badge/Keras-B60000?style=for-the-badge&logo=keras&logoColor=white)
 
