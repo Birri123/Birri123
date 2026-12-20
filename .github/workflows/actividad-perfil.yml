@@ -46,7 +46,7 @@ jobs:
 
           def collect(events, old, now):
               cutoff = (now - dt.timedelta(days=364)).isoformat()
-              out = {key: value for key, value in old.items() if cutoff <= value <= now.isoformat()}
+              out = {key: value for key, value in old.items() if value <= now.isoformat()}
               for item in events:
                   if item.get("public") is not True or item.get("type") not in TYPES:
                       continue
@@ -76,6 +76,14 @@ jobs:
           
           def make_chart(cache, now):
               counts = collections.Counter(cache.values())
+              ledger = pathlib.Path('.github/importaciones.json')
+              imports = json.loads(ledger.read_text(encoding='utf-8')) if ledger.exists() else {}
+              if not isinstance(imports, dict):
+                  raise ValueError('Expected import totals keyed by date')
+              for day, amount in imports.items():
+                  if dt.date.fromisoformat(day).isoformat() != day or type(amount) is not int or not 0 <= amount <= 10000:
+                      raise ValueError('Invalid import total')
+              counts.update(imports)
               panels = [('Actividad reciente · Birri123', now - 364 * DAY, now,
                          {k: (min(n, 4), n) for k, n in counts.items()})]
               for year, series in ARCHIVE.items():
@@ -86,11 +94,18 @@ jobs:
                   end = dt.date(year, 12, 20 if year == 2026 else 31)
                   title = f'{year} · LucaTerranovaB' + (' · hasta el 20 dic' if year == 2026 else '')
                   panels.append((title, dt.date(year, 1, 1), end, recorded))
-              svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 912" width="850" height="912" role="img" aria-label="Calendario visual de actividad pública de GitHub">',
-                     '<rect width="850" height="912" rx="14" fill="#0d1117"/>',
+              cutoff = (now - 364 * DAY).isoformat()
+              prior_years = sorted({int(k[:4]) for k, n in counts.items() if n and k < cutoff})
+              for year in prior_years:
+                  end = min(dt.date(year, 12, 31), now - 365 * DAY)
+                  data = {k: (min(n, 4), n) for k, n in counts.items() if k.startswith(f'{year}-') and k < cutoff}
+                  panels.append((f'{year} · Birri123 · Archivo', dt.date(year, 1, 1), end, data))
+              height = 120 + 132 * len(panels)
+              svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 {height}" width="850" height="{height}" role="img" aria-label="Calendario visual de actividad en GitHub">',
+                     f'<rect width="850" height="{height}" rx="14" fill="#0d1117"/>',
                      '<g font-family="system-ui, sans-serif">',
                      '<text x="24" y="37" fill="#f0f6fc" font-size="23" font-weight="700">Actividad en GitHub</text>',
-                     '<text x="24" y="58" fill="#8b949e" font-size="12">Una casilla por día · Actividad pública reciente e historial del perfil anterior</text>']
+                     '<text x="24" y="58" fill="#8b949e" font-size="12">Una casilla por día</text>']
               for index, (title, start, end, data) in enumerate(panels):
                   y = 75 + 132 * index
                   offset = (start.weekday() + 1) % 7
@@ -105,19 +120,22 @@ jobs:
                       if day.day == 1:
                           svg.append(f'<text x="{x}" y="{y+36}" fill="#8b949e" font-size="10">{MONTHS[day.month-1]}</text>')
                       level, count = data.get(day.isoformat(), (0, 0))
-                      svg.append(f'<rect x="{x}" y="{cy}" width="11" height="9" rx="2" fill="{PALETTE[level]}"><title>{day.isoformat()}: {count}</title></rect>')
-              svg.append('<text x="658" y="889" fill="#8b949e" font-size="11">Menos</text>')
+                      iso = day.isoformat()
+                      imported = imports.get(iso, 0) if index == 0 or title.endswith('· Archivo') else 0
+                      tooltip = f'{iso}: {count}'
+                      if imported:
+                          tooltip = f'{iso}: {count - imported} eventos públicos · {imported} importaciones'
+                      svg.append(f'<rect x="{x}" y="{cy}" width="11" height="9" rx="2" fill="{PALETTE[level]}"><title>{tooltip}</title></rect>')
+              svg.append(f'<text x="658" y="{height-23}" fill="#8b949e" font-size="11">Menos</text>')
               for index, color in enumerate(PALETTE):
-                  svg.append(f'<rect x="{700+14*index}" y="880" width="11" height="10" rx="2" fill="{color}"/>')
-              svg.append('<text x="776" y="889" fill="#8b949e" font-size="11">Más</text></g></svg>')
+                  svg.append(f'<rect x="{700+14*index}" y="{height-32}" width="11" height="10" rx="2" fill="{color}"/>')
+              svg.append(f'<text x="776" y="{height-23}" fill="#8b949e" font-size="11">Más</text></g></svg>')
               return '\n'.join(svg) + '\n'
           
           def update(text):
               heading = '## 📊 Actividad en GitHub'
               block = (START + '\n![Calendario de actividad pública en GitHub. Casillas verdes por día e intensidad.]'
-                       '(./actividad-github.svg)\n\n'
-                       'El primer cuadro se actualiza automáticamente con eventos públicos. '
-                       'Los demás conservan las fechas del [perfil anterior](https://github.com/LucaTerranovaB).\n' + END)
+                       '(./actividad-github.svg)\n' + END)
               if '### Historial de mi cuenta anterior · LucaTerranovaB' in text:
                   if text.count(heading) != 1 or not text.rstrip().endswith('</details>'):
                       raise ValueError('Unexpected historical section')
