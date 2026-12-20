@@ -1,0 +1,128 @@
+name: Actualizar actividad pública del perfil
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actividad-publica-del-perfil
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    if: github.repository == 'Birri123/Birri123'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Consultar actividad pública y actualizar README
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import collections
+          import datetime as dt
+          import json
+          import os
+          import pathlib
+          import re
+          import urllib.request
+          from zoneinfo import ZoneInfo
+
+          README = pathlib.Path("README.md")
+          CACHE = pathlib.Path(".github/actividad-publica.json")
+          LOGIN = "Birri123"
+          ZONE = ZoneInfo("America/Argentina/Mendoza")
+          START = "<!-- actividad-publica:inicio -->"
+          END = "<!-- actividad-publica:fin -->"
+          TYPES = {"PushEvent", "PullRequestEvent", "PullRequestReviewEvent", "IssuesEvent", "ReleaseEvent"}
+
+          def collect(events, old, now):
+              cutoff = (now - dt.timedelta(days=364)).isoformat()
+              out = {key: value for key, value in old.items() if cutoff <= value <= now.isoformat()}
+              for item in events:
+                  if item.get("public") is not True or item.get("type") not in TYPES:
+                      continue
+                  if item.get("actor", {}).get("login", "").casefold() != LOGIN.casefold():
+                      continue
+                  key = item.get("id")
+                  if not isinstance(key, str) or not key.isdecimal():
+                      continue
+                  try:
+                      day = dt.datetime.fromisoformat(item["created_at"].replace("Z", "+00:00")).astimezone(ZONE).date()
+                  except (TypeError, ValueError, KeyError):
+                      continue
+                  if cutoff <= day.isoformat() <= now.isoformat():
+                      out[key] = day.isoformat()
+              return out
+
+          def render(cache, now):
+              counts = collections.Counter(cache.values())
+              monday = now - dt.timedelta(days=now.weekday() + 49)
+              total = sum(count for iso, count in counts.items() if monday.isoformat() <= iso <= now.isoformat())
+              active_days = sum(monday.isoformat() <= iso <= now.isoformat() for iso in counts)
+              lines = [
+                  f"**Eventos públicos detectados: {total} · Días con actividad: {active_days}** en las últimas ocho semanas.",
+                  "", "| Semana desde | Lun | Mar | Mié | Jue | Vie | Sáb | Dom |",
+                  "| :-- | --: | --: | --: | --: | --: | --: | --: |"
+              ]
+              for w in range(8):
+                  start = monday + dt.timedelta(days=w*7)
+                  cells = []
+                  for offset in range(7):
+                      day = start + dt.timedelta(days=offset)
+                      n = counts.get(day.isoformat(), 0)
+                      cells.append("·" if day > now else (f"🟩 {n}" if n else "⬜"))
+                  lines.append("| " + start.strftime("%d/%m/%Y") + " | " + " | ".join(cells) + " |")
+              lines += ["", "🟩 Actividad pública registrada · ⬜ Sin eventos detectados · `·` Día futuro."]
+              return "\n".join(lines)
+
+          def update(text, block):
+              pattern = re.escape(START) + r".*?" + re.escape(END)
+              if text.count(START) != 1 or text.count(END) != 1:
+                  raise ValueError("Expected exactly one activity section in README")
+              result, n = re.subn(pattern, lambda _: START+"\n"+block+"\n"+END, text, flags=re.S)
+              if n != 1:
+                  raise ValueError("Invalid activity section")
+              return result
+
+          def fetch():
+              headers = {"Accept":"application/vnd.github+json", "User-Agent":"Birri123-public-activity", "X-GitHub-Api-Version":"2022-11-28"}
+              if os.environ.get("GH_TOKEN"):
+                  headers["Authorization"] = "Bearer " + os.environ["GH_TOKEN"]
+              events = []
+              for page in range(1, 4):
+                  req = urllib.request.Request(f"https://api.github.com/users/{LOGIN}/events/public?per_page=100&page={page}", headers=headers)
+                  with urllib.request.urlopen(req, timeout=30) as response:
+                      data = json.load(response)
+                  if not isinstance(data, list):
+                      raise RuntimeError("Unexpected GitHub API response")
+                  events += data
+                  if len(data) < 100:
+                      break
+              return events
+
+          if __name__ == "__main__":
+              now = dt.datetime.now(ZONE).date()
+              previous = json.loads(CACHE.read_text()) if CACHE.exists() else {}
+              result = collect(fetch(), previous, now)
+              content = update(README.read_text(), render(result, now))
+              README.write_text(content)
+              CACHE.write_text(json.dumps(result, sort_keys=True, separators=(",", ":"))+"\n")
+          PY
+      - name: Guardar cambios si los hay
+        shell: bash
+        run: |
+          git add -- README.md .github/actividad-publica.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Actualizar actividad pública del perfil'
+          git push origin HEAD:main
