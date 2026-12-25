@@ -8,7 +8,6 @@
 <text x="35" y="136" fill="#8b949e" font-size="9">Lun</text>
 <text x="35" y="158" fill="#8b949e" font-size="9">Mié</text>
 <text x="35" y="180" fill="#8b949e" font-size="9">Vie</text>
-<rect x="62" y="161" width="11" height="9" rx="2" fill="#161b22"><title>2025-12-25: 0</title></rect>
 <rect x="62" y="172" width="11" height="9" rx="2" fill="#161b22"><title>2025-12-26: 0</title></rect>
 <rect x="62" y="183" width="11" height="9" rx="2" fill="#161b22"><title>2025-12-27: 0</title></rect>
 <rect x="76" y="117" width="11" height="9" rx="2" fill="#161b22"><title>2025-12-28: 0</title></rect>
@@ -385,6 +384,7 @@
 <rect x="790" y="139" width="11" height="9" rx="2" fill="#161b22"><title>2026-12-22: 0</title></rect>
 <rect x="790" y="150" width="11" height="9" rx="2" fill="#161b22"><title>2026-12-23: 0</title></rect>
 <rect x="790" y="161" width="11" height="9" rx="2" fill="#161b22"><title>2026-12-24: 0</title></rect>
+<rect x="790" y="172" width="11" height="9" rx="2" fill="#161b22"><title>2026-12-25: 0</title></rect>
 <rect x="23" y="207" width="804" height="122" rx="8" fill="#0d1117" stroke="#30363d"/>
 <text x="35" y="227" fill="#f0f6fc" font-size="13" font-weight="600">2022 · LucaTerranovaB</text>
 <text x="35" y="268" fill="#8b949e" font-size="9">Lun</text>
