@@ -71,7 +71,7 @@ jobs:
               2026: '',
           }
           # Instantánea del perfil nativo de GitHub, 28/12/2026 (no son solo commits).
-          PROFILE_SNAPSHOT = {'2026-12-28': 18}
+          PROFILE_SNAPSHOT = {'2026-12-28': 30}
           PALETTE = ('#161b22', '#0e4429', '#006d32', '#26a641', '#39d353')
           MONTHS = ('Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic')
           DAY = dt.timedelta(days=1)
