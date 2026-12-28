@@ -70,6 +70,8 @@ jobs:
               2025: '1122:4:2',
               2026: '',
           }
+          # Instantánea del perfil nativo de GitHub, 28/12/2026 (no son solo commits).
+          PROFILE_SNAPSHOT = {'2026-12-28': 18}
           PALETTE = ('#161b22', '#0e4429', '#006d32', '#26a641', '#39d353')
           MONTHS = ('Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic')
           DAY = dt.timedelta(days=1)
@@ -84,8 +86,11 @@ jobs:
                   if dt.date.fromisoformat(day).isoformat() != day or type(amount) is not int or not 0 <= amount <= 10000:
                       raise ValueError('Invalid import total')
               counts.update(imports)
-              panels = [('Actividad reciente · Birri123', now - 364 * DAY, now,
-                         {k: (min(n, 4), n) for k, n in counts.items()})]
+              recent = {k: (min(n, 4), n) for k, n in counts.items()}
+              for day, amount in PROFILE_SNAPSHOT.items():
+                  if day <= now.isoformat() and amount >= counts.get(day, 0):
+                      recent[day] = (min(amount, 4), amount)
+              panels = [('Actividad reciente · Birri123', now - 364 * DAY, now, recent)]
               for year, series in ARCHIVE.items():
                   recorded = {}
                   for item in series.split():
@@ -100,7 +105,7 @@ jobs:
                   end = min(dt.date(year, 12, 31), now - 365 * DAY)
                   data = {k: (min(n, 4), n) for k, n in counts.items() if k.startswith(f'{year}-') and k < cutoff}
                   panels.append((f'{year} · Birri123 · Archivo', dt.date(year, 1, 1), end, data))
-              height = 120 + 132 * len(panels)
+              height = 208 + 132 * len(panels)
               svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 {height}" width="850" height="{height}" role="img" aria-label="Calendario visual de actividad en GitHub">',
                      f'<rect width="850" height="{height}" rx="14" fill="#0d1117"/>',
                      '<g font-family="system-ui, sans-serif">',
@@ -123,9 +128,23 @@ jobs:
                       iso = day.isoformat()
                       imported = imports.get(iso, 0) if index == 0 or title.endswith('· Archivo') else 0
                       tooltip = f'{iso}: {count}'
-                      if imported:
+                      if index == 0 and iso in PROFILE_SNAPSHOT and count == PROFILE_SNAPSHOT[iso]:
+                          tooltip = f'{iso}: {count} contribuciones verificadas en el perfil de GitHub (instantánea)'
+                      elif imported:
                           tooltip = f'{iso}: {count - imported} eventos públicos · {imported} importaciones'
+                      elif index == 0:
+                          tooltip = f'{iso}: {count} eventos públicos detectados'
                       svg.append(f'<rect x="{x}" y="{cy}" width="11" height="9" rx="2" fill="{PALETTE[level]}"><title>{tooltip}</title></rect>')
+              # Registro mensual declarado: no crea commits ni fechas diarias ficticias.
+              external_y = 75 + 132 * len(panels)
+              svg.extend([f'<rect x="23" y="{external_y}" width="804" height="76" rx="8" fill="#0d1117" stroke="#30363d"/>',
+                          f'<text x="35" y="{external_y+19}" fill="#f0f6fc" font-size="13" font-weight="600">2026 · Trabajo fuera de GitHub</text>',
+                          f'<text x="35" y="{external_y+35}" fill="#8b949e" font-size="10">Dos marcas mensuales declaradas · no computan como commits</text>'])
+              for month, label in enumerate(MONTHS):
+                  x = 35 + 65 * month
+                  svg.append(f'<text x="{x}" y="{external_y+51}" fill="#8b949e" font-size="10">{label}</text>')
+                  for marker in range(2):
+                      svg.append(f'<rect x="{x+marker*14}" y="{external_y+56}" width="11" height="9" rx="2" fill="#58a6ff"><title>{label} 2026: actualización externa declarada, sin fecha exacta de commit</title></rect>')
               svg.append(f'<text x="658" y="{height-23}" fill="#8b949e" font-size="11">Menos</text>')
               for index, color in enumerate(PALETTE):
                   svg.append(f'<rect x="{700+14*index}" y="{height-32}" width="11" height="10" rx="2" fill="{color}"/>')
